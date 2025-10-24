@@ -3,6 +3,8 @@
   <p><em>A to-do list that refuses to be boring. &#x1F916;</em></p>
 </div>
 
+<image src="public/image.png" alt="Promptodo screenshot" width="100%" />
+
 Toss a plain chore into Promptodo and it bounces back with motivational speeches, sarcastic jabs, or epic fanfare. Productivity gets a sense of humor and you get to feel like the main character.
 
 ## 🤖 Overview
