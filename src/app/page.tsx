@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { FormEvent, useCallback, useMemo, useState } from "react";
 
 import {
@@ -44,7 +45,7 @@ export default function Home() {
 
   const activeToneOption = useMemo(
     () => toneOptions.find((option) => option.value === tone),
-    [tone],
+    [tone]
   );
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -113,8 +114,8 @@ export default function Home() {
                 rewriteSource: source,
                 isGenerating: false,
               }
-            : task,
-        ),
+            : task
+        )
       );
     } catch (error) {
       console.error(error);
@@ -127,11 +128,11 @@ export default function Home() {
                 rewriteSource: "fallback",
                 isGenerating: false,
               }
-            : task,
-        ),
+            : task
+        )
       );
       setErrorMessage(
-        "The AI is procrastinating. Using the backup rewrite for now.",
+        "The AI is procrastinating. Using the backup rewrite for now."
       );
     } finally {
       setIsSubmitting(false);
@@ -177,8 +178,8 @@ export default function Home() {
 
     setTasks((previous) =>
       previous.map((task) =>
-        task.id === editTaskId ? { ...task, isGenerating: true } : task,
-      ),
+        task.id === editTaskId ? { ...task, isGenerating: true } : task
+      )
     );
 
     try {
@@ -219,8 +220,8 @@ export default function Home() {
                 tone: editTone,
                 isGenerating: false,
               }
-            : task,
-        ),
+            : task
+        )
       );
 
       handleCloseEdit();
@@ -228,11 +229,11 @@ export default function Home() {
       console.error("Failed to refresh rewrite", error);
       setTasks((previous) =>
         previous.map((task) =>
-          task.id === editTaskId ? { ...task, isGenerating: false } : task,
-        ),
+          task.id === editTaskId ? { ...task, isGenerating: false } : task
+        )
       );
       setEditError(
-        "Something glitched while refreshing the rewrite. Try again in a moment.",
+        "Something glitched while refreshing the rewrite. Try again in a moment."
       );
     } finally {
       setIsUpdatingEdit(false);
@@ -251,8 +252,8 @@ export default function Home() {
       previous.map((task) =>
         task.id === taskId
           ? { ...task, completed: nextCompleted, isGenerating: false }
-          : task,
-      ),
+          : task
+      )
     );
 
     if (!nextCompleted) {
@@ -263,7 +264,11 @@ export default function Home() {
     const nextActiveCount = activeTasks.length - 1;
     const nextCompletedCount = completedTasks.length + 1;
 
-    if (taskTab === "active" && nextActiveCount === 0 && nextCompletedCount > 0) {
+    if (
+      taskTab === "active" &&
+      nextActiveCount === 0 &&
+      nextCompletedCount > 0
+    ) {
       setTaskTab("completed");
     }
   }
@@ -295,7 +300,7 @@ export default function Home() {
       setTasks((previous) => {
         const previousActive = previous.filter((task) => !task.completed);
         const activeLookup = new Map(
-          previousActive.map((task) => [task.id, task]),
+          previousActive.map((task) => [task.id, task])
         );
         const reorderedActive: Task[] = [];
         for (const taskId of newOrder) {
@@ -308,11 +313,11 @@ export default function Home() {
         return [...reorderedActive, ...completed];
       });
     },
-    [setTasks],
+    [setTasks]
   );
 
   return (
-    <div className="min-h-screen pb-24 pt-14 text-slate-900">
+    <div className="min-h-screen pb-10 pt-14 text-slate-900">
       <main className="mx-auto flex w-full max-w-5xl flex-col gap-12 px-6 sm:px-10">
         <TasksHero />
         <TaskComposerCard
@@ -341,6 +346,25 @@ export default function Home() {
           onReorderActive={handleActiveReorder}
         />
       </main>
+      <footer className="mx-auto mt-12 flex w-full max-w-5xl items-center justify-center gap-3 px-6 text-sm text-slate-500 sm:px-10">
+        <Image
+          unoptimized
+          src="/emoji/love-letter.png"
+          alt="Love letter emoji"
+          width={40}
+          height={40}
+        />
+        <p className="text-center">
+          <a
+            href="https://github.com/willtrinh"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-medium text-slate-800 underline-offset-4 hover:underline"
+          >
+            will made this.
+          </a>
+        </p>
+      </footer>
       <EditTaskDialog
         isOpen={isEditOpen}
         editOriginal={editOriginal}
@@ -359,4 +383,3 @@ export default function Home() {
     </div>
   );
 }
-
